@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#heroBg)"/>
+  <circle cx="1050" cy="110" r="190" fill="#DBEAFE" opacity="0.65"/>
+  <circle cx="130" cy="540" r="150" fill="#DBEAFE" opacity="0.5"/>
+  <rect x="96" y="130" width="84" height="84" rx="22" fill="url(#badge)"/>
+  <path d="M138 150v30m0 0-12-12m12 12 12-12M120 192h36" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="202" y="187" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="44" font-weight="800" fill="#0F172A">DownAll</text>
+  <text x="96" y="290" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="800" fill="#0F172A">All-in-One Social Media</text>
+  <text x="96" y="360" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="800" fill="#2563EB">Downloader</text>
+  <text x="96" y="425" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" fill="#475569">Download Instagram, Snapchat &amp; YouTube videos and audio in seconds.</text>
+  <rect x="96" y="478" width="230" height="56" rx="14" fill="#2563EB"/>
+  <text x="211" y="514" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Start Downloading</text>
+</svg>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Video Downloader – Save Public IG Videos | DownAll</title>
+  <meta name="description" content="Use DownAll's free Instagram Video Downloader to validate and save public Instagram post and IGTV videos in MP4 format directly from your browser." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://downall.example.com/instagram-video-downloader/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DownAll" />
+  <meta property="og:title" content="Instagram Video Downloader – DownAll" />
+  <meta property="og:description" content="Download supported public Instagram post and feed videos quickly with no software installation." />
+  <meta property="og:url" content="https://downall.example.com/instagram-video-downloader/" />
+  <meta property="og:image" content="https://downall.example.com/assets/img/og-cover.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/sections.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://downall.example.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Instagram Video Downloader", "item": "https://downall.example.com/instagram-video-downloader/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which Instagram video links work with this tool?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Public Instagram post URLs (/p/...) and long-form video URLs (/tv/... or /reel/...) from public accounts are supported." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download videos from private Instagram accounts?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. DownAll respects privacy and authentication controls and never accesses private or restricted posts." }
+          },
+          {
+            "@type": "Question",
+            "name": "What video format is provided?",
+            "acceptedAnswer": { "@type": "Answer", "text": "When connected to a licensed media extraction API, public Instagram videos are typically delivered in standard MP4 format compatible with iOS, Android, Windows, and macOS." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" data-site-header>
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="DownAll Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5"/><path d="M5 20h14"/></svg>
+        </span>
+        <span class="brand__text">Down<span>All</span></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="/">Home</a></li>
+          <li><a class="nav-link" href="/features/">Features</a></li>
+          <li><a class="nav-link" href="/how-it-works/">How it Works</a></li>
+          <li><a class="nav-link" href="/faq/">FAQ</a></li>
+          <li class="nav-dropdown" data-nav-dropdown>
+            <button class="nav-link nav-dropdown__trigger is-active" type="button" data-dropdown-trigger aria-expanded="false" aria-haspopup="true">
+              <span>Tools</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-dropdown__menu" role="menu">
+              <a class="nav-dropdown__item is-active" href="/instagram-video-downloader/" aria-current="page" role="menuitem">Instagram Video Downloader</a>
+              <a class="nav-dropdown__item" href="/instagram-reel-downloader/" role="menuitem">Instagram Reel Downloader</a>
+              <a class="nav-dropdown__item" href="/snapchat-video-downloader/" role="menuitem">Snapchat Video Downloader</a>
+              <a class="nav-dropdown__item" href="/youtube-to-mp3/" role="menuitem">YouTube to MP3</a>
+              <a class="nav-dropdown__item" href="/instagram-to-mp3/" role="menuitem">Instagram to MP3</a>
+            </div>
+          </li>
+        </ul>
+        <div class="nav-actions">
+          <a class="nav-link" href="/login/">Login</a>
+          <a class="btn btn--primary" href="/get-started/">Get Started</a>
+        </div>
+      </nav>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="nav-mobile" id="mobile-menu" data-nav-mobile aria-label="Mobile Navigation">
+      <ul class="nav-mobile__list">
+        <li><a class="nav-mobile__link" href="/">Home</a></li>
+        <li><a class="nav-mobile__link" href="/features/">Features</a></li>
+        <li><a class="nav-mobile__link" href="/how-it-works/">How it Works</a></li>
+        <li><a class="nav-mobile__link" href="/faq/">FAQ</a></li>
+        <li><a class="nav-mobile__link is-active" href="/instagram-video-downloader/" aria-current="page">Instagram Video Downloader</a></li>
+        <li><a class="nav-mobile__link" href="/instagram-reel-downloader/">Instagram Reel Downloader</a></li>
+        <li><a class="nav-mobile__link" href="/snapchat-video-downloader/">Snapchat Video Downloader</a></li>
+        <li><a class="nav-mobile__link" href="/youtube-to-mp3/">YouTube to MP3</a></li>
+        <li><a class="nav-mobile__link" href="/instagram-to-mp3/">Instagram to MP3</a></li>
+      </ul>
+      <div class="nav-mobile__actions">
+        <a class="btn btn--secondary" href="/login/">Login</a>
+        <a class="btn btn--primary" href="/get-started/">Get Started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero--compact">
+      <div class="hero-shapes" aria-hidden="true">
+        <div class="hero-shape hero-shape--circle-lg"></div>
+        <div class="hero-shape hero-shape--circle-sm"></div>
+        <div class="hero-shape hero-shape--dots"></div>
+      </div>
+
+      <div class="container hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Instagram Video Downloader</span>
+        </nav>
+
+        <h1 class="hero-title"><span>Instagram</span> Video Downloader</h1>
+        <p class="hero-subtitle">Paste any public Instagram post or video URL below to verify the link and view available video download options.</p>
+
+        <div class="downloader-widget" data-downloader data-tool-id="instagram-video">
+          <div class="downloader-box">
+            <form class="downloader-form" data-downloader-form novalidate>
+              <div class="downloader-input-wrap">
+                <span class="downloader-input-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </span>
+                <label class="sr-only" for="ig-video-url">Instagram Video URL</label>
+                <input id="ig-video-url" class="downloader-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste Instagram video link (https://www.instagram.com/p/...)" data-downloader-input />
+                <button class="clear-btn" type="button" data-clear-btn aria-label="Clear URL">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="downloader-actions">
+                <button class="paste-btn" type="button" data-paste-btn>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Paste</span>
+                </button>
+                <button class="btn btn--primary submit-btn" type="submit" data-submit-btn>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 20h14"/></svg>
+                  <span>Download</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="sample-hints">
+            <span>Sample links:</span>
+            <button class="sample-chip" type="button" data-sample-url="https://www.instagram.com/p/C8xVideoSample1/">Instagram Post Video</button>
+            <button class="sample-chip" type="button" data-sample-url="https://www.instagram.com/tv/C8xTvSample2/">Instagram TV Video</button>
+          </div>
+
+          <div class="downloader-status" data-downloader-status aria-live="polite"></div>
+        </div>
+
+        <ul class="trust-row" aria-label="Tool highlights">
+          <li class="trust-item"><span class="trust-item__icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span><span>MP4 Video Ready</span></li>
+          <li class="trust-item"><span class="trust-item__icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>No Login Needed</span></li>
+          <li class="trust-item"><span class="trust-item__icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 12.5l2 2 3.5-4"/></svg></span><span>Works on Mobile &amp; PC</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h2 class="guide-card__title">How to Use the Instagram Video Downloader</h2>
+            <p class="guide-card__intro">Saving public Instagram videos only takes a few seconds in your browser. Follow these steps for posts you own or have permission to save:</p>
+            <ol class="guide-steps">
+              <li class="guide-step">
+                <span class="guide-step__num">1</span>
+                <div class="guide-step__text">
+                  <strong>Open the Instagram post</strong>
+                  <span>Find the public Instagram feed video or IGTV video you want to reference and tap the Share or three-dot menu.</span>
+                </div>
+              </li>
+              <li class="guide-step">
+                <span class="guide-step__num">2</span>
+                <div class="guide-step__text">
+                  <strong>Copy the direct post link</strong>
+                  <span>Tap Copy Link on mobile, or copy the full URL from your desktop browser's address bar.</span>
+                </div>
+              </li>
+              <li class="guide-step">
+                <span class="guide-step__num">3</span>
+                <div class="guide-step__text">
+                  <strong>Paste and click Download</strong>
+                  <span>Paste the URL into the input bar above and press Download to check available quality options from your connected backend API.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="specs-card" aria-label="Supported Specifications">
+            <h2 class="specs-card__title">Tool Specifications</h2>
+            <div class="specs-list">
+              <div class="specs-item"><span class="specs-item__label">Platform</span><span class="specs-item__value">Instagram (Public Posts)</span></div>
+              <div class="specs-item"><span class="specs-item__label">Accepted Paths</span><span class="specs-item__value">/p/, /tv/, /reel/</span></div>
+              <div class="specs-item"><span class="specs-item__label">Output Format</span><span class="specs-item__value">MP4 Video</span></div>
+              <div class="specs-item"><span class="specs-item__label">Registration</span><span class="specs-item__value">Not Required</span></div>
+              <div class="specs-item"><span class="specs-item__label">Compatibility</span><span class="specs-item__value">iOS, Android, Windows, macOS</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-header__title">How It Works</h2>
+          <p class="section-header__subtitle">Three simple steps from link to saved video.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-card__badge" aria-hidden="true"><span class="step-card__num">1</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div>
+            <h3 class="step-card__title">Copy Instagram Link</h3>
+            <p class="step-card__desc">Copy the public Instagram post URL from the app or web browser.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-card__badge" aria-hidden="true"><span class="step-card__num">2</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+            <h3 class="step-card__title">Paste into DownAll</h3>
+            <p class="step-card__desc">Use the Paste button or paste manually into the downloader field.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-card__badge" aria-hidden="true"><span class="step-card__num">3</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5"/><path d="M5 20h14"/></svg></div>
+            <h3 class="step-card__title">Download Video</h3>
+            <p class="step-card__desc">Click Download and choose an available MP4 quality option.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-header__title">Instagram Video Downloader FAQs</h2>
+          <p class="section-header__subtitle">Answers to common questions about saving Instagram feed videos.</p>
+        </div>
+        <div class="faq-list" data-faq-accordion>
+          <div class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true" aria-controls="igv-faq-1" id="igv-btn-1">
+              <span>Which Instagram video links work with this tool?</span>
+              <span class="faq-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="faq-panel" id="igv-faq-1" role="region" aria-labelledby="igv-btn-1"><div class="faq-panel__inner"><p class="faq-answer">Public Instagram post URLs (<code>/p/...</code>), long-form video URLs (<code>/tv/...</code>), and Reel links (<code>/reel/...</code>) from public profiles are validated and supported.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="igv-faq-2" id="igv-btn-2">
+              <span>Can I download videos from private Instagram accounts?</span>
+              <span class="faq-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="faq-panel" id="igv-faq-2" role="region" aria-labelledby="igv-btn-2"><div class="faq-panel__inner"><p class="faq-answer">No. DownAll never bypasses Instagram authentication or privacy settings, so private account content is not supported.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="igv-faq-3" id="igv-btn-3">
+              <span>What if I want to extract only the audio from an Instagram video?</span>
+              <span class="faq-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="faq-panel" id="igv-faq-3" role="region" aria-labelledby="igv-btn-3"><div class="faq-panel__inner"><p class="faq-answer">Try our dedicated <a href="/instagram-to-mp3/">Instagram to MP3</a> tool to convert supported Instagram video audio into MP3 format.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-header__title">Related Downloading Tools</h2>
+          <p class="section-header__subtitle">Explore more social media download and audio conversion tools on DownAll.</p>
+        </div>
+        <div class="related-grid">
+          <article class="tool-card">
+            <div class="tool-card__icon tool-card__icon--reel" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><polygon points="10 12.5 15 15.5 10 18.5 10 12.5" fill="currentColor" stroke="none"/></svg></div>
+            <h3 class="tool-card__title">Instagram Reel Downloader</h3>
+            <p class="tool-card__desc">Download Instagram Reels in a few clicks.</p>
+            <a class="btn btn--primary tool-card__cta tool-card__link" href="/instagram-reel-downloader/">Open Tool</a>
+          </article>
+          <article class="tool-card">
+            <div class="tool-card__icon tool-card__icon--snap" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-3.2 0-5 2.2-5 5.4v2.3c-.6.2-1.4.2-1.8.7-.4.5 0 1.2.8 1.5.7.3 1 .8.7 1.4-.5 1.1-1.9 2.2-3.2 2.7-.5.2-.5.9 0 1.2 1.2.6 2.7.7 3.7 1.4.6.4.8 1.2 1.7 1.2.9 0 1.7-.5 3.1-.5s2.2.5 3.1.5c.9 0 1.1-.8 1.7-1.2 1-.7 2.5-.8 3.7-1.4.5-.3.5-1 0-1.2-1.3-.5-2.7-1.6-3.2-2.7-.3-.6 0-1.1.7-1.4.8-.3 1.2-1 .8-1.5-.4-.5-1.2-.5-1.8-.7V8.4C17 5.2 15.2 3 12 3z"/></svg></div>
+            <h3 class="tool-card__title">Snapchat Video Downloader</h3>
+            <p class="tool-card__desc">Download Snapchat videos easily.</p>
+            <a class="btn btn--primary tool-card__cta tool-card__link" href="/snapchat-video-downloader/">Open Tool</a>
+          </article>
+          <article class="tool-card">
+            <div class="tool-card__icon tool-card__icon--yt" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9.5 16 12 10 14.5 10 9.5" fill="currentColor" stroke="none"/></svg></div>
+            <h3 class="tool-card__title">YouTube to MP3</h3>
+            <p class="tool-card__desc">Convert supported YouTube content into MP3 audio.</p>
+            <a class="btn btn--primary tool-card__cta tool-card__link" href="/youtube-to-mp3/">Open Tool</a>
+          </article>
+          <article class="tool-card">
+            <div class="tool-card__icon tool-card__icon--audio" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <h3 class="tool-card__title">Instagram to MP3</h3>
+            <p class="tool-card__desc">Extract audio from supported Instagram videos.</p>
+            <a class="btn btn--primary tool-card__cta tool-card__link" href="/instagram-to-mp3/">Open Tool</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="brand__text">Down<span>All</span></span></a>
+          <p class="footer-brand__desc">DownAll is a fast, modern all-in-one social media downloader interface designed to help you save and convert supported Instagram, Snapchat, and YouTube media responsibly.</p>
+        </div>
+        <div>
+          <h3 class="footer-col__title">Quick Links</h3><ul class="footer-col__list"><li><a class="footer-col__link" href="/">Home</a></li><li><a class="footer-col__link" href="/features/">Features</a></li><li><a class="footer-col__link" href="/how-it-works/">How it Works</a></li><li><a class="footer-col__link" href="/faq/">FAQ</a></li><li><a class="footer-col__link" href="/get-started/">Get Started</a></li><li><a class="footer-col__link" href="/login/">Login</a></li></ul>
+        </div>
+        <div>
+          <h3 class="footer-col__title">Downloading Tools</h3>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="/instagram-video-downloader/">Instagram Downloader</a></li>
+            <li><a class="footer-col__link" href="/instagram-reel-downloader/">Instagram Reel Downloader</a></li>
+            <li><a class="footer-col__link" href="/snapchat-video-downloader/">Snapchat Video Downloader</a></li>
+            <li><a class="footer-col__link" href="/youtube-to-mp3/">YouTube to MP3</a></li>
+            <li><a class="footer-col__link" href="/instagram-to-mp3/">Instagram to MP3</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col__title">Company &amp; Legal</h3>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="/about/">About Us</a></li>
+            <li><a class="footer-col__link" href="/contact/">Contact Us</a></li>
+            <li><a class="footer-col__link" href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a class="footer-col__link" href="/terms-of-service/">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 DownAll. All rights reserved.</p>
+        <p class="footer-bottom__note">DownAll is an independent web utility and is not affiliated with Instagram, Meta, Snapchat, or YouTube. Please respect copyright laws and platform terms.</p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/assets/js/downloader.js"></script>
+</body>
+</html>
