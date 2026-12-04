@@ -1,11 +1,12 @@
 :root {
-  /* Color Palette - Blue & White System */
+  /* Color Palette - Blue & White Light System */
   --color-bg: #ffffff;
   --color-surface: #ffffff;
   --color-surface-soft: #f8fbff;
   --color-section-light: #f1f7ff;
   --color-hero-top: #ebf3ff;
   --color-hero-bottom: #f7faff;
+  --color-header-bg: rgba(255, 255, 255, 0.92);
 
   --color-primary: #2563eb;
   --color-primary-hover: #1d4ed8;
@@ -35,7 +36,7 @@
   --color-error-bg: #fef2f2;
   --color-error-border: #fecaca;
 
-  /* Platform Accent Badges (used cleanly inside icon containers) */
+  /* Platform Accent Badges */
   --accent-ig: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
   --accent-reel: linear-gradient(135deg, #e1306c 0%, #833ab4 100%);
   --accent-snap: linear-gradient(135deg, #facc15 0%, #eab308 100%);
@@ -69,4 +70,62 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: 160ms var(--ease-out);
   --transition-base: 240ms var(--ease-out);
+}
+
+[data-theme="dark"] {
+  --color-bg: #0b1120;
+  --color-surface: #111827;
+  --color-surface-soft: #172033;
+  --color-section-light: #0f172a;
+  --color-hero-top: #0f1b33;
+  --color-hero-bottom: #0b1120;
+  --color-header-bg: rgba(11, 17, 32, 0.9);
+
+  --color-primary: #3b82f6;
+  --color-primary-hover: #60a5fa;
+  --color-primary-dark: #93c5fd;
+  --color-primary-soft: rgba(59, 130, 246, 0.22);
+  --color-primary-tint: rgba(59, 130, 246, 0.14);
+  --color-primary-ring: rgba(96, 165, 250, 0.28);
+
+  --color-text: #f8fafc;
+  --color-text-secondary: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #94a3b8;
+
+  --color-border: #1e293b;
+  --color-border-strong: #334155;
+  --color-border-blue: rgba(59, 130, 246, 0.35);
+
+  --color-success: #34d399;
+  --color-success-bg: rgba(16, 185, 129, 0.12);
+  --color-success-border: rgba(52, 211, 153, 0.35);
+
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(251, 191, 36, 0.35);
+
+  --color-error: #f87171;
+  --color-error-bg: rgba(239, 68, 68, 0.14);
+  --color-error-border: rgba(248, 113, 113, 0.35);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 16px -2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 32px -6px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 22px 46px -10px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 18px 36px -8px rgba(37, 99, 235, 0.28);
+}
+
+html[lang="ur"] body {
+  font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, var(--font-sans);
+  line-height: 1.8;
+}
+
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3,
+html[lang="ur"] h4 {
+  font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, var(--font-display);
+  letter-spacing: 0;
+  line-height: 1.4;
 }

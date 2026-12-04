@@ -5,22 +5,26 @@ DownAll's frontend sends `POST /api/resolve` with:
 ```json
 {
   "url": "https://www.instagram.com/reel/EXAMPLE/",
-  "tool": "instagram-reel"
+  "tool": "instagram-reel",
+  "quality": "1080p"
 }
 ```
 
-## Connecting a Licensed Media Provider
+## Environment Variables
 
-1. Deploy this folder to Vercel, Netlify, or your own Node.js server.
-2. Configure two environment variables on your backend:
-   - `MEDIA_PROVIDER_ENDPOINT`: HTTPS endpoint of your legitimate media extraction or transcoding API.
-   - `MEDIA_PROVIDER_API_KEY`: API key / bearer token for that service.
-3. Ensure your provider returns JSON in the normalized shape expected by `api/resolve.js`:
+See `.env.example` in the project root:
+
+- `MEDIA_PROVIDER_ENDPOINT`: HTTPS endpoint of your legitimate media extraction or transcoding API.
+- `MEDIA_PROVIDER_API_KEY`: API key / bearer token for that service (kept server-side only).
+- `RATE_LIMIT_MAX_PER_MIN`: Optional per-IP rate limit (default `30`).
+
+## Expected Provider Response
 
 ```json
 {
   "title": "Public Video Title",
   "author": "@creator",
+  "duration": "0:42",
   "thumbnailUrl": "https://cdn.example.com/thumb.jpg",
   "formats": [
     {
@@ -33,7 +37,8 @@ DownAll's frontend sends `POST /api/resolve` with:
 }
 ```
 
-## Policy & Safety
+## Security & Policy
 
 - When `MEDIA_PROVIDER_ENDPOINT` or `MEDIA_PROVIDER_API_KEY` is missing, `/api/resolve` returns `status: "integration_required"` so the UI clearly tells the user that no file was downloaded.
+- Private/restricted (`401`/`403`) and deleted (`404`/`410`) upstream responses are mapped to clear, safe error messages.
 - Never configure providers that bypass private account authentication, login walls, or DRM protections.

@@ -3,7 +3,6 @@ import { DOWNALL_CONFIG } from "./config.js";
 /**
  * Resolve media metadata and downloadable formats through the configured backend endpoint.
  * Never fabricates download links when no backend provider is configured.
- * @param {{ url: string, toolId: string, parsed: object }} payload
  */
 export async function resolveMediaViaApi(payload) {
   const controller = new AbortController();
@@ -18,7 +17,8 @@ export async function resolveMediaViaApi(payload) {
       },
       body: JSON.stringify({
         url: payload.url,
-        tool: payload.toolId
+        tool: payload.toolId,
+        quality: payload.quality || "auto"
       }),
       signal: controller.signal
     });
@@ -33,6 +33,7 @@ export async function resolveMediaViaApi(payload) {
     if (!response.ok) {
       return {
         status: "error",
+        code: data.code || response.status,
         message: data.error || `The resolver service returned HTTP ${response.status}.`
       };
     }
@@ -42,6 +43,7 @@ export async function resolveMediaViaApi(payload) {
         status: "ready",
         title: data.title || payload.parsed.contentType,
         author: data.author || null,
+        duration: data.duration || null,
         thumbnailUrl: data.thumbnailUrl || null,
         platformName: data.platformName || payload.parsed.platformName,
         contentType: data.contentType || payload.parsed.contentType,
@@ -58,6 +60,7 @@ export async function resolveMediaViaApi(payload) {
     if (err && err.name === "AbortError") {
       return {
         status: "error",
+        errorKey: "err.timeout",
         message: "The request timed out while contacting the media service. Please try again."
       };
     }
@@ -77,6 +80,7 @@ function buildUnconfiguredResult(payload, reason) {
     contentType: payload.parsed.contentType,
     mediaId: payload.parsed.mediaId,
     normalizedUrl: payload.url,
+    quality: payload.quality || "auto",
     reason
   };
 }

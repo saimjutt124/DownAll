@@ -4,8 +4,7 @@ const YOUTUBE_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com"
 
 /**
  * Parse and validate a social media URL for a specific DownAll tool.
- * @param {string} rawInput
- * @param {string} toolId
+ * Returns structured errorKey for i18n along with English fallback text.
  */
 export function validateMediaUrl(rawInput, toolId = "all") {
   const trimmed = (rawInput || "").trim();
@@ -13,6 +12,7 @@ export function validateMediaUrl(rawInput, toolId = "all") {
   if (!trimmed) {
     return {
       valid: false,
+      errorKey: "err.empty",
       error: "Please paste a valid social media link before clicking Download."
     };
   }
@@ -23,13 +23,15 @@ export function validateMediaUrl(rawInput, toolId = "all") {
   } catch {
     return {
       valid: false,
-      error: "That does not look like a complete URL. Make sure it starts with https:// (for example, https://www.instagram.com/reel/...)."
+      errorKey: "err.malformed",
+      error: "That does not look like a complete URL. Make sure it starts with https://."
     };
   }
 
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
     return {
       valid: false,
+      errorKey: "err.protocol",
       error: "Only standard http:// or https:// web links are supported."
     };
   }
@@ -51,6 +53,7 @@ export function validateMediaUrl(rawInput, toolId = "all") {
 
   return {
     valid: false,
+    errorKey: "err.unsupportedDomain",
     error: "Unsupported domain. DownAll currently supports public Instagram, Snapchat, and YouTube URLs."
   };
 }
@@ -62,6 +65,7 @@ function validateInstagramUrl(parsed, path, toolId) {
   if (!reelMatch && !postMatch) {
     return {
       valid: false,
+      errorKey: "err.igPath",
       error: "Please enter a direct Instagram post, Reel, or video URL (such as /reel/... or /p/...). Profile and login pages cannot be downloaded."
     };
   }
@@ -73,27 +77,30 @@ function validateInstagramUrl(parsed, path, toolId) {
   if (toolId === "snapchat-video") {
     return {
       valid: false,
+      errorKey: "err.wrongToolIg",
       error: "This looks like an Instagram link, not a Snapchat URL.",
       suggestedRoute: isReel ? "/instagram-reel-downloader/" : "/instagram-video-downloader/",
-      suggestedLabel: isReel ? "Open Instagram Reel Downloader" : "Open Instagram Video Downloader"
+      suggestedLabel: isReel ? "Instagram Reel Downloader" : "Instagram Video Downloader"
     };
   }
 
   if (toolId === "youtube-mp3") {
     return {
       valid: false,
+      errorKey: "err.wrongToolIgAudio",
       error: "This is an Instagram link. To extract audio from Instagram videos, use the Instagram to MP3 tool.",
       suggestedRoute: "/instagram-to-mp3/",
-      suggestedLabel: "Open Instagram to MP3"
+      suggestedLabel: "Instagram to MP3"
     };
   }
 
   if (toolId === "instagram-reel" && !isReel) {
     return {
       valid: false,
+      errorKey: "err.wrongToolIgPost",
       error: "This appears to be a standard Instagram post (/p/ or /tv/) rather than a Reel.",
       suggestedRoute: "/instagram-video-downloader/",
-      suggestedLabel: "Open Instagram Video Downloader"
+      suggestedLabel: "Instagram Video Downloader"
     };
   }
 
@@ -114,16 +121,18 @@ function validateSnapchatUrl(parsed, path, toolId) {
   if (!match) {
     return {
       valid: false,
-      error: "Please enter a valid public Snapchat Spotlight, Story, or share URL (for example, https://www.snapchat.com/spotlight/... or https://t.snapchat.com/...)."
+      errorKey: "err.snapPath",
+      error: "Please enter a valid public Snapchat Spotlight, Story, or share URL."
     };
   }
 
   if (toolId !== "all" && toolId !== "snapchat-video") {
     return {
       valid: false,
+      errorKey: "err.wrongToolSnap",
       error: "This is a Snapchat link. Switch to the Snapchat Video Downloader to process it.",
       suggestedRoute: "/snapchat-video-downloader/",
-      suggestedLabel: "Open Snapchat Video Downloader"
+      suggestedLabel: "Snapchat Video Downloader"
     };
   }
 
@@ -153,16 +162,18 @@ function validateYouTubeUrl(parsed, host, path, toolId) {
   if (!videoId) {
     return {
       valid: false,
-      error: "Please enter a direct YouTube video or Shorts URL containing a valid video ID (e.g., https://www.youtube.com/watch?v=... or https://youtu.be/...)."
+      errorKey: "err.ytPath",
+      error: "Please enter a direct YouTube video or Shorts URL containing a valid video ID."
     };
   }
 
   if (toolId !== "all" && toolId !== "youtube-mp3") {
     return {
       valid: false,
+      errorKey: "err.wrongToolYt",
       error: "This is a YouTube link. Use the YouTube to MP3 converter to process supported YouTube audio.",
       suggestedRoute: "/youtube-to-mp3/",
-      suggestedLabel: "Open YouTube to MP3"
+      suggestedLabel: "YouTube to MP3"
     };
   }
 

@@ -2,6 +2,8 @@ import { validateMediaUrl } from "./validators.js";
 import { resolveMediaViaApi } from "./api-client.js";
 import { initNavigation } from "./nav.js";
 import { initFaqAccordions } from "./faq.js";
+import { initTheme } from "./theme.js";
+import { initI18n, t } from "./i18n.js";
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -24,23 +26,46 @@ function initDownloaderWidget() {
   const submitBtn = widget.querySelector("[data-submit-btn]");
   const statusRegion = widget.querySelector("[data-downloader-status]");
   const sampleChips = widget.querySelectorAll("[data-sample-url]");
+  const qualityButtons = widget.querySelectorAll("[data-quality-value]");
 
   if (!form || !input || !submitBtn || !statusRegion) return;
 
-  const defaultBtnHtml = submitBtn.innerHTML;
+  let isSubmitting = false;
+  let selectedQuality = toolId === "youtube-mp3" || toolId === "instagram-mp3" ? "mp3" : "auto";
 
   const syncClearButton = () => {
     if (!clearBtn) return;
     clearBtn.classList.toggle("is-visible", input.value.trim().length > 0);
   };
 
+  qualityButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+      selectedQuality = btn.getAttribute("data-quality-value") || "auto";
+      qualityButtons.forEach((other) => {
+        const active = other === btn;
+        other.classList.toggle("is-selected", active);
+        other.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+
   const setLoading = (isLoading) => {
+    isSubmitting = isLoading;
     submitBtn.disabled = isLoading;
+    if (pasteBtn) pasteBtn.disabled = isLoading;
     submitBtn.classList.toggle("is-loading", isLoading);
+    form.setAttribute("aria-busy", String(isLoading));
+
+    const submitTextKey = toolId === "youtube-mp3" || toolId === "instagram-mp3" ? "hero.convert" : "hero.download";
     if (isLoading) {
-      submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Processing...</span>';
+      submitBtn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>${escapeHtml(t("hero.processing"))}</span>`;
     } else {
-      submitBtn.innerHTML = defaultBtnHtml;
+      const iconSvg =
+        toolId === "youtube-mp3" || toolId === "instagram-mp3"
+          ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
+          : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 20h14"/></svg>';
+      submitBtn.innerHTML = `${iconSvg}<span data-i18n="${submitTextKey}">${escapeHtml(t(submitTextKey))}</span>`;
     }
   };
 
@@ -62,12 +87,16 @@ function initDownloaderWidget() {
 
   const renderReadyResult = (result) => {
     const thumbMarkup = result.thumbnailUrl
-      ? `<img src="${escapeHtml(result.thumbnailUrl)}" alt="Thumbnail for ${escapeHtml(result.title)}" />`
+      ? `<img src="${escapeHtml(result.thumbnailUrl)}" alt="Thumbnail for ${escapeHtml(result.title)}" loading="lazy" width="68" height="52" />`
       : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`;
 
     const formatRows = result.formats
-      .map(
-        (fmt) => `
+      .map((fmt) => {
+        const hasValidUrl = typeof fmt.downloadUrl === "string" && /^https?:\/\//i.test(fmt.downloadUrl);
+        const actionBtn = hasValidUrl
+          ? `<a class="btn btn--primary" href="${escapeHtml(fmt.downloadUrl)}" download rel="noopener noreferrer">${escapeHtml(t("hero.download"))} ${escapeHtml(fmt.format || "File")}</a>`
+          : `<button class="btn btn--secondary btn--disabled" type="button" disabled>Unavailable</button>`;
+        return `
           <div class="format-row">
             <div class="format-row__info">
               <span class="format-tag">${escapeHtml(fmt.format || "MP4")}</span>
@@ -76,12 +105,10 @@ function initDownloaderWidget() {
                 ${fmt.size ? `<div class="format-meta">${escapeHtml(fmt.size)}</div>` : ""}
               </div>
             </div>
-            <a class="btn btn--primary" href="${escapeHtml(fmt.downloadUrl)}" download rel="noopener noreferrer">
-              Download ${escapeHtml(fmt.format || "File")}
-            </a>
+            ${actionBtn}
           </div>
-        `
-      )
+        `;
+      })
       .join("");
 
     statusRegion.innerHTML = `
@@ -92,10 +119,11 @@ function initDownloaderWidget() {
             <div>
               <span class="result-card__platform">${escapeHtml(result.platformName)} &bull; ${escapeHtml(result.contentType)}</span>
               <h3 class="result-card__title">${escapeHtml(result.title)}</h3>
-              ${result.author ? `<div class="result-card__sub">Creator: ${escapeHtml(result.author)}</div>` : ""}
+              ${result.author ? `<div class="result-card__sub">${escapeHtml(result.author)}</div>` : ""}
+              ${result.duration ? `<div class="result-duration">Duration: ${escapeHtml(result.duration)}</div>` : ""}
             </div>
           </div>
-          <span class="result-badge result-badge--ready">Ready to Download</span>
+          <span class="result-badge result-badge--ready">${escapeHtml(t("res.readyBadge"))}</span>
         </div>
         <div class="result-formats">${formatRows}</div>
       </div>
@@ -115,16 +143,15 @@ function initDownloaderWidget() {
             </div>
             <div>
               <span class="result-card__platform">${escapeHtml(result.platformName)} &bull; ${escapeHtml(result.contentType)}</span>
-              <h3 class="result-card__title">Valid URL Verified (ID: ${escapeHtml(result.mediaId)})</h3>
+              <h3 class="result-card__title">${escapeHtml(t("res.verified"))} (ID: ${escapeHtml(result.mediaId)})</h3>
               <div class="result-card__sub">${escapeHtml(result.normalizedUrl)}</div>
             </div>
           </div>
-          <span class="result-badge result-badge--config">Backend Integration Required</span>
+          <span class="result-badge result-badge--config">${escapeHtml(t("res.configBadge"))}</span>
         </div>
         <div class="integration-notice">
-          <strong>No media file was downloaded</strong>
-          DownAll verified your ${escapeHtml(result.platformName)} URL, but a licensed media extraction API is not connected in this environment (${escapeHtml(result.reason)}).
-          To enable real downloads, configure a legitimate provider in <code>api/resolve.js</code> (via <code>MEDIA_PROVIDER_ENDPOINT</code> and <code>MEDIA_PROVIDER_API_KEY</code>) or point <code>window.DOWNALL_API_ENDPOINT</code> to your backend service.
+          <strong>${escapeHtml(t("res.noDownloadTitle"))}</strong>
+          ${escapeHtml(t("res.noDownloadBody"))}
         </div>
       </div>
     `;
@@ -145,11 +172,7 @@ function initDownloaderWidget() {
   if (pasteBtn) {
     pasteBtn.addEventListener("click", async () => {
       if (!navigator.clipboard || !navigator.clipboard.readText) {
-        renderAlert(
-          "info",
-          "Clipboard access unavailable",
-          "Your browser does not allow automatic clipboard reading here. Click the input box and press Ctrl+V (or Cmd+V on Mac) to paste your link."
-        );
+        renderAlert("info", t("err.clipboardUnsupported"), t("err.clipboardUnsupportedDesc"));
         input.focus();
         return;
       }
@@ -157,23 +180,25 @@ function initDownloaderWidget() {
       try {
         const text = await navigator.clipboard.readText();
         if (!text || !text.trim()) {
-          renderAlert(
-            "info",
-            "Clipboard is empty",
-            "Copy an Instagram, Snapchat, or YouTube link first, then click Paste again."
-          );
+          renderAlert("info", t("err.clipboardEmpty"), t("err.clipboardEmptyDesc"));
           return;
         }
         input.value = text.trim();
         syncClearButton();
         statusRegion.innerHTML = "";
+        const pastedCheck = validateMediaUrl(input.value, toolId);
+        if (!pastedCheck.valid) {
+          renderAlert(
+            "error",
+            t("err.invalidTitle"),
+            t(pastedCheck.errorKey) || pastedCheck.error,
+            pastedCheck.suggestedRoute || "",
+            pastedCheck.suggestedLabel || ""
+          );
+        }
         input.focus();
       } catch {
-        renderAlert(
-          "info",
-          "Clipboard permission needed",
-          "Please allow clipboard access when prompted, or paste the URL manually using Ctrl+V / Cmd+V."
-        );
+        renderAlert("info", t("err.clipboardDenied"), t("err.clipboardDeniedDesc"));
         input.focus();
       }
     });
@@ -192,13 +217,15 @@ function initDownloaderWidget() {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
+
     const validation = validateMediaUrl(input.value, toolId);
 
     if (!validation.valid) {
       renderAlert(
         "error",
-        "Invalid or unsupported URL",
-        validation.error,
+        t("err.invalidTitle"),
+        t(validation.errorKey) || validation.error,
         validation.suggestedRoute || "",
         validation.suggestedLabel || ""
       );
@@ -211,6 +238,7 @@ function initDownloaderWidget() {
     const result = await resolveMediaViaApi({
       url: validation.normalizedUrl,
       toolId,
+      quality: selectedQuality,
       parsed: validation
     });
 
@@ -221,12 +249,15 @@ function initDownloaderWidget() {
     } else if (result.status === "integration_required") {
       renderIntegrationRequired(result);
     } else {
-      renderAlert("error", "Unable to process link", result.message || "An unexpected error occurred.");
+      const msg = result.errorKey ? t(result.errorKey) : result.message;
+      renderAlert("error", t("err.processTitle"), msg || "An unexpected error occurred.");
     }
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initTheme();
+  initI18n();
   initNavigation();
   initFaqAccordions();
   initDownloaderWidget();

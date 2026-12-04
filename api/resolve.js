@@ -2,12 +2,10 @@
  * Serverless API handler for DownAll (/api/resolve).
  * Compatible with Vercel Functions and adaptable to Netlify / Node HTTP servers.
  *
- * Connects to a legitimate, user-configured media provider via environment variables:
+ * Environment variables:
  *   - MEDIA_PROVIDER_ENDPOINT: HTTPS endpoint of your licensed media resolution service
  *   - MEDIA_PROVIDER_API_KEY:  Bearer or header API key for that service
- *
- * Never bypasses authentication, DRM, or platform access restrictions.
- * Returns status: "integration_required" when credentials are not configured.
+ *   - RATE_LIMIT_MAX_PER_MIN:  Optional max requests per minute per IP (default: 30)
  */
 
 const ALLOWED_HOSTS = new Set([
@@ -27,10 +25,55 @@ const ALLOWED_HOSTS = new Set([
   "youtu.be"
 ]);
 
+const ALLOWED_TOOLS = new Set([
+  "all",
+  "instagram-video",
+  "instagram-reel",
+  "snapchat-video",
+  "youtube-mp3",
+  "instagram-mp3"
+]);
+
+const ALLOWED_QUALITIES = new Set(["auto", "720p", "1080p", "mp3"]);
+
+// In-memory sliding-window rate limiter per IP (warm serverless instance protection)
+const rateBuckets = new Map();
+const WINDOW_MS = 60_000;
+
+function checkRateLimit(ip) {
+  const maxReq = Number(process.env.RATE_LIMIT_MAX_PER_MIN) || 30;
+  const now = Date.now();
+  const timestamps = (rateBuckets.get(ip) || []).filter((ts) => now - ts < WINDOW_MS);
+
+  if (timestamps.length >= maxReq) {
+    const oldest = timestamps[0];
+    const retryAfterSec = Math.max(1, Math.ceil((WINDOW_MS - (now - oldest)) / 1000));
+    rateBuckets.set(ip, timestamps);
+    return { allowed: false, retryAfterSec };
+  }
+
+  timestamps.push(now);
+  rateBuckets.set(ip, timestamps);
+  return { allowed: true, retryAfterSec: 0 };
+}
+
 export default async function handler(req, res) {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Cache-Control", "no-store");
+
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method Not Allowed. Use POST." });
+  }
+
+  const forwarded = req.headers["x-forwarded-for"];
+  const clientIp = (typeof forwarded === "string" ? forwarded.split(",")[0] : req.socket?.remoteAddress || "unknown").trim();
+  const limit = checkRateLimit(clientIp);
+  if (!limit.allowed) {
+    res.setHeader("Retry-After", String(limit.retryAfterSec));
+    return res.status(429).json({
+      error: `Too many requests. Please wait ${limit.retryAfterSec} seconds and try again.`
+    });
   }
 
   let body = req.body;
@@ -43,10 +86,11 @@ export default async function handler(req, res) {
   }
 
   const rawUrl = (body && typeof body.url === "string" ? body.url : "").trim();
-  const tool = body && typeof body.tool === "string" ? body.tool : "all";
+  const tool = body && typeof body.tool === "string" && ALLOWED_TOOLS.has(body.tool) ? body.tool : "all";
+  const quality = body && typeof body.quality === "string" && ALLOWED_QUALITIES.has(body.quality) ? body.quality : "auto";
 
-  if (!rawUrl) {
-    return res.status(400).json({ error: "A valid media URL is required." });
+  if (!rawUrl || rawUrl.length > 2048) {
+    return res.status(400).json({ error: "A valid media URL (under 2048 characters) is required." });
   }
 
   let parsed;
@@ -75,6 +119,9 @@ export default async function handler(req, res) {
     });
   }
 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12_000);
+
   try {
     const upstream = await fetch(providerEndpoint, {
       method: "POST",
@@ -83,8 +130,27 @@ export default async function handler(req, res) {
         Authorization: `Bearer ${providerApiKey}`,
         Accept: "application/json"
       },
-      body: JSON.stringify({ url: parsed.toString(), tool })
+      body: JSON.stringify({ url: parsed.toString(), tool, quality }),
+      signal: controller.signal
     });
+
+    if (upstream.status === 401 || upstream.status === 403) {
+      return res.status(403).json({
+        error: "This media is private or restricted and cannot be downloaded."
+      });
+    }
+
+    if (upstream.status === 404 || upstream.status === 410) {
+      return res.status(404).json({
+        error: "Media not found or may have been deleted."
+      });
+    }
+
+    if (upstream.status === 429) {
+      return res.status(429).json({
+        error: "Media provider rate limit reached. Please try again shortly."
+      });
+    }
 
     if (!upstream.ok) {
       return res.status(502).json({
@@ -94,13 +160,12 @@ export default async function handler(req, res) {
 
     const data = await upstream.json();
     const formats = Array.isArray(data.formats)
-      ? data.formats.filter((item) => item && typeof item.downloadUrl === "string" && item.downloadUrl.startsWith("https://"))
+      ? data.formats.filter((item) => item && typeof item.downloadUrl === "string" && /^https:\/\//i.test(item.downloadUrl))
       : [];
 
     if (formats.length === 0) {
-      return res.status(200).json({
-        status: "integration_required",
-        message: "Media provider did not return any downloadable formats for this URL."
+      return res.status(404).json({
+        error: "No downloadable formats are available for this media URL."
       });
     }
 
@@ -108,15 +173,21 @@ export default async function handler(req, res) {
       status: "ready",
       title: data.title || "Media Ready",
       author: data.author || null,
-      thumbnailUrl: data.thumbnailUrl || null,
+      duration: data.duration || null,
+      thumbnailUrl: typeof data.thumbnailUrl === "string" && /^https:\/\//i.test(data.thumbnailUrl) ? data.thumbnailUrl : null,
       platformName: data.platformName || null,
       contentType: data.contentType || null,
       mediaId: data.mediaId || null,
       formats
     });
   } catch (err) {
+    if (err && err.name === "AbortError") {
+      return res.status(504).json({ error: "Upstream media service timed out." });
+    }
     return res.status(502).json({
       error: "Failed to reach the configured media extraction provider."
     });
+  } finally {
+    clearTimeout(timer);
   }
 }
